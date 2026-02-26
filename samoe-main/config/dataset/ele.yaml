@@ -1,0 +1,36 @@
+# @package _global_
+defaults:
+  - _self_
+  - mode@dataset.mode: normal  # normal, point
+
+#### Dataset params ###########################################################
+dataset:
+  name: ele_${dataset.mode.name}
+  mode:
+    seed: 325   # also number of nodes
+    min_seq: 12 # 4 hours
+    max_seq: 48 # 12 hours
+  splitting:
+    val_len: 0.1
+    test_len: 0.2
+  connectivity:
+    method: distance
+    threshold: 0.1
+    include_self: False
+    layout: csr
+  make_graph_connected: False
+  covariates:
+    year: True
+    day: True
+    weekday: True
+    mask: ${mask_as_exog}
+
+#### Windowing params #########################################################
+window: 24
+horizon: 6
+stride: 1
+
+scaler:
+  method: Standard
+  axis: graph
+  scale_target: False

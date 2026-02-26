@@ -1,0 +1,53 @@
+name: samoe_a
+hparams:
+  input_dim: 1
+  emb_dim: 32
+  se_dim: 8
+  output_dim: 6
+  num_nodes: 0
+  num_series: 24
+  num_heads: 4
+  mlp_ratio: 4
+  dropout: 0.0
+  num_layers: 4
+  device: ""
+  adj_path: ""
+  series_in_day: 24
+  lr: 0.001
+  global_lr: 0.001
+  weight_decay: 0.00001
+  l_entropy_lamda: 0.1
+  use_oe_bias: True
+  ET_H: 2
+  mode: "point"
+  use_log: True
+  oe_in: 6
+  sample: 2
+  readout_ratio: 8
+  conf_k: 19
+  conf_mu: 0.7
+
+  hidden_size: 64
+  dilation: 3
+  rnn_layers: 4
+  pooling_layers: 3
+  mp_method: ["anisoconv", "propconv"]
+  mp_kernel_size: 1  # 1, 2
+  activation: 'elu'
+  fully_connected_readout: True
+  oe_dim: 7
+  spat_enum: 4
+  uas_enum: 4
+  sig_dim: 2
+  whiten_missing: False
+
+  use_impt: True
+  use_dmoe: True
+  use_smoe: True
+  use_ffn: False
+  use_adp_smoe: False
+  cluster_norm: True
+  use_sig: False
+  use_smoe_loss: False
+  tf_st: True
+  fewshot_exp: False

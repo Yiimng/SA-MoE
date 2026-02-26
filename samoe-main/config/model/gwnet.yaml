@@ -1,0 +1,74 @@
+# @package _global_
+
+#### Model params #############################################################
+model:
+  name: gwnet
+  hparams:
+    hidden_size: 32
+    ff_size: 256
+    n_layers: 8
+    temporal_kernel_size: 2
+    spatial_kernel_size: 2
+    learned_adjacency: True
+    emb_size: 10
+    dilation: 2
+    dilation_mod: 2
+    norm: batch
+    dropout: 0.3
+  receptive_field: 13
+
+dataset:
+  connectivity:
+    layout: csr
+
+mask_as_exog: True
+
+#model:
+#  name: gwnet
+#  hparams:
+#    epoch: 200
+#    fast_epoch: 15
+#    patience: 30
+#    input_dim: 5
+#    emb_dim: 32
+#    se_dim: 8
+#    output_dim: 6
+#    num_nodes: 437
+#    pretrain_num_nodes: 170
+#    num_series: 24
+#    num_heads: 4
+#    mlp_ratio: 4
+#    dropout: 0.15
+#    num_layers: 4
+#    batch_size: 16
+#    point_miss_rate: 0.25
+#    p_fault: 0.002
+#    device: "cuda:1"
+#    data: 'aqi_25_v2'
+#    adj_path: "../../../data/AQI/adj.npy"
+#    data_path: "data/AQI/aqi.npz"
+#    model_saved_path: "checkpoints/aqi_best_val.pth"
+#    pretrain_path: "checkpoints/pretrain.pth"
+#    series_in_day: 24
+#    lr: 0.001
+#    global_lr: 0.001
+#    weight_decay: 0.00001
+#    l_entropy_lamda: 0.1
+#    use_oe_bias: True
+#    meta_ratio: 0.8
+#    ET_height: 3
+#    mode: "point"
+#    use_log: True
+#    oe_in: 6
+#    sample: 2
+#    map_rule: [[0, 0.5, 0, 0.1], [0.5, 1.0, 0.1, 0.3], [0.5, 1.0, 0, 0.1]]
+#    readout_ratio: 8
+#    eval_meta_ratio: 0.7
+#    eval_loop_times: 10
+#    task_length: 1
+#    conf_k: 19
+#    conf_mu: 0.7
+
+
+
+
